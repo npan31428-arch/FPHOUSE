@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: universal-video-connect
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PROVIDER_API_BASE_URL
+        value: https://pornapi.sbs/wp-json/video-library/v1
+      - key: PROVIDER_SITE_URL
+        value: https://pornapi.sbs
+      - key: PROVIDER_API_KEY
+        sync: false
+      - key: EMBED_APP_ID
+        sync: false
+      - key: SITE_NAME
+        value: VIDEO HUB
+      - key: MAX_PER_PAGE
+        value: 50
