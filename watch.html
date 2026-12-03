@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b10"><title>Watch video — {{ site_name }}</title><link rel="stylesheet" href="/static/styles.css"></head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">V</span><span>{{ site_name }}</span></a><a class="back-link" href="/">← Back to library</a></header>
+<main class="shell watch-shell"><div class="eyebrow">NOW PLAYING</div><h1 class="watch-title">Enjoy the video</h1><div class="player-frame">
+{% if embed_app_id %}<iframe src="https://pornapi.sbs/?vl_embed={{ video_id | urlencode }}&amp;app={{ embed_app_id | urlencode }}" title="Video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+{% else %}<div class="player-message"><strong>Player not configured</strong><p>Set EMBED_APP_ID in Render environment variables.</p></div>{% endif %}</div>
+<p class="muted">Playback is provided by the configured video provider. Availability and embedding are controlled by the provider.</p></main><footer>{{ site_name }}</footer></body></html>
